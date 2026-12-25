@@ -24,6 +24,9 @@ function getStatus(expiry) {
 }
 
 function displayMedicines() {
+    const searchValue=
+        document.getElementBvayId("searchMedicine")
+    .value.toLowerCase().trim();
     medicineList.innerHTML = "";
     alertList.innerHTML = "";
 
@@ -31,6 +34,9 @@ function displayMedicines() {
     let soon = 0;
 
     medicines.forEach((medicine, index) => {
+        if (!medicine.name.toLowerCase().includes(searchValue)) {
+    return;
+}
         const status = getStatus(medicine.expiry);
 
         if (status === "Expired") expired++;
@@ -111,21 +117,5 @@ form.addEventListener("submit", function(event) {
 });
 
 displayMedicines();
+document.getElementById("searchMedicine").addEventListener("input", displayMedicines);
 
-const searchInput = document.getElementById("searchMedicine");
-
-searchInput.addEventListener("input", function () {
-    const searchValue = searchInput.value.toLowerCase();
-
-    const items = medicineList.querySelectorAll(".medicine-item");
-
-    items.forEach(function (item) {
-        const medicineName = item.querySelector("h3").textContent.toLowerCase();
-
-        if (medicineName.includes(searchValue)) {
-            item.style.display = "flex";
-        } else {
-            item.style.display = "none";
-        }
-    });
-});
