@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack - Medicine Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>💊 MediTrack</h2>
+        <nav>
+            <a href="#">Dashboard</a>
+            <a href="#medicines">Medicines</a>
+            <a href="#alerts">Expiry Alerts</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <h1>Medicine Expiry Management</h1>
+            <p>Manage your medicines and stay informed about expiry dates.</p>
+        </section>
+
+        <section class="stats">
+            <div class="card">
+                <h3>Total Medicines</h3>
+                <p id="total">0</p>
+            </div>
+            <div class="card">
+                <h3>Expiring Soon</h3>
+                <p id="soon">0</p>
+            </div>
+            <div class="card">
+                <h3>Expired Medicines</h3>
+                <p id="expired">0</p>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Add New Medicine</h2>
+            <form id="medicineForm">
+                <input type="text" id="name"
+                    placeholder="Medicine Name" required>
+
+                <input type="number" id="quantity"
+                    placeholder="Quantity" min="1" required>
+
+                <label>Expiry Date</label>
+                <input type="date" id="expiry" required>
+
+                <button type="submit">Add Medicine</button>
+            </form>
+        </section>
+
+        <section id="medicines">
+            <h2>Medicine Inventory</h2>
+            <div id="medicineList"></div>
+        </section>
+
+        <section id="alerts">
+            <h2>Expiry Alerts</h2>
+            <div id="alertList"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 MediTrack | Smart Medicine Management</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
