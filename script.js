@@ -111,3 +111,21 @@ form.addEventListener("submit", function(event) {
 });
 
 displayMedicines();
+
+const searchInput = document.getElementById("searchMedicine");
+
+searchInput.addEventListener("input", function () {
+    const searchValue = searchInput.value.toLowerCase();
+
+    const items = medicineList.querySelectorAll(".medicine-item");
+
+    items.forEach(function (item) {
+        const medicineName = item.querySelector("h3").textContent.toLowerCase();
+
+        if (medicineName.includes(searchValue)) {
+            item.style.display = "flex";
+        } else {
+            item.style.display = "none";
+        }
+    });
+});
